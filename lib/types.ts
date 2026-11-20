@@ -142,6 +142,8 @@ export type Post = {
   articleCls: string;
   doc?: ElementorDoc;
   html?: string;
+  /** Waiting for Kia's and the client's approval: noindex and left out of the sitemap until it is approved. */
+  noindex?: boolean;
 };
 
 export type Chrome = { header: ElementorDoc; footer: ElementorDoc; popups: Record<string, ElementorDoc> };

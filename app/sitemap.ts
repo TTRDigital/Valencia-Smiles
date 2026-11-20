@@ -11,6 +11,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...pages.map((p) => ({ url: absoluteUrl(p.path), priority: p.path === "/" ? 1 : 0.8 })),
     ...plain.filter(Boolean).map((p) => ({ url: absoluteUrl(p!.path), priority: 0.3 })),
-    ...posts.map((p) => ({ url: absoluteUrl(p.path), lastModified: p.modified, priority: 0.6 })),
+    ...posts.filter((p) => !p.noindex).map((p) => ({ url: absoluteUrl(p.path), lastModified: p.modified, priority: 0.6 })),
   ];
 }

@@ -65,7 +65,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (r.kind === "plain") return pageMetadata((await getPlainPage(r.slug))!.seo, path);
   if (r.kind === "post") {
     const p = (await getPost(r.slug))!;
-    return pageMetadata(p.seo, path, { type: "article", published: p.date, modified: p.modified });
+    return pageMetadata(p.seo, path, { type: "article", published: p.date, modified: p.modified, noIndex: p.noindex });
   }
   // As on the live site: no description, and noindex (the posts themselves are indexed).
   const title = r.page === 1 ? "Blogs Archives - Valencia Smile Expert" : `Blogs Archives - Page ${r.page} of ${Math.ceil((await getPosts()).length / PER_PAGE)} - Valencia Smile Expert`;
